@@ -32,7 +32,7 @@ Where a phrase must always trigger its skill, a `UserPromptSubmit` hook enforces
 
 A phrase table says which skill a sentence means, not whether that skill's turn has come. A skill running early produces a document resting on undecided things, and the output looks like the output. This rule goes into the root file next to the table, in this wording:
 
-> Bevor ein Skill aus diesem Ablauf läuft, wird seine Zeile im Fahrplan gelesen. Steht die Voraussetzung dort noch offen, wird der Skill **nicht** ausgeführt: der fehlende Schritt wird benannt und angeboten. Das gilt auch, wenn nach dem Ergebnis gefragt wird statt nach dem Schritt — „schreib die Spec für X" ist ein Aufruf von Schritt 7. Bei den Skills des Rituals ist die Voraussetzung ihre Stelle im Ritual statt eine Schrittnummer: `handlauf` läuft nach dem Bauen, nicht während.
+> Bevor ein Skill aus diesem Ablauf läuft, wird seine Zeile im Fahrplan gelesen. Steht die Voraussetzung dort noch offen, wird der Skill **nicht** ausgeführt: der fehlende Schritt wird benannt und angeboten. Das gilt auch, wenn nach dem Ergebnis gefragt wird statt nach dem Schritt: „schreib die Spec für X" ist ein Aufruf von Schritt 7. Bei den Skills des Rituals ist die Voraussetzung ihre Stelle im Ritual statt eine Schrittnummer: `handlauf` läuft nach dem Bauen, nicht während.
 
 Why it holds:
 

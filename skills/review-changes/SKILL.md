@@ -7,7 +7,7 @@ description: "Review open or phase changes against specs, accepted decisions and
 
 Judge the changes against the contract, not against taste: **does the code do what the specs say, in the way this project does it everywhere else?** The specs are the truth about what should be; the code is the current approximation. A review that does not open the specs reviews an opinion.
 
-> **Report only.** Findings are written down, not fixed.
+> **Report only.** Findings are written down, not fixed. The one exception is the pre-check: in a phase gate the calling session fixes every FAIL before any reviewer starts (below).
 
 ## Phase 0: Scope
 
@@ -69,7 +69,7 @@ Four sources, in this order of authority:
 
 1. **The project's standards:** `CODING_STANDARDS.md` and the root-instruction rules. They win over everything below.
 2. **The glossary.** Check names in the diff (types, functions, fields, routes, user-facing text) against `GLOSSARY.md`, found through the knowledge base map. A name that is an `_Avoid_` alias of a glossary term is a finding: same concept, wrong word. Without a glossary, skip this.
-3. **The design vocabulary.** Call the Skill tool with "codebase-design" and word design findings in its terms (module, interface, depth, seam, adapter, leverage, locality): "shallow module, interface as wide as its implementation" instead of "feels overengineered".
+3. **The design vocabulary.** The main session calls the Skill tool with "codebase-design" before dispatching and pastes its glossary into the structure brief; reviewers have no Skill tool. Word design findings in its terms (module, interface, depth, seam, adapter, leverage, locality): "shallow module, interface as wide as its implementation" instead of "feels overengineered".
 4. **The smell baseline.** Fowler's twelve, as judgement heuristics. The repo's own standards override it (suppress a smell they endorse), and anything tooling already enforces is skipped. Label every hit "possible X", informational unless a project standard or spec also says so.
    - **Mysterious Name**: a name that does not reveal what it does or holds. Rename; if no honest name comes, the design is murky.
    - **Duplicated Code**: the same logic shape in more than one place in the change. Extract.
@@ -86,7 +86,7 @@ Four sources, in this order of authority:
 
 ### The brief
 
-Every reviewer runs as a subagent on `sonnet`, set explicitly rather than inherited; only the main session runs on the strong model. Every reviewer gets: the changed files, the governing specs with relevant requirement numbers, the current phase with its gate, the architecture rules, the true pre-check flags, `CODING_STANDARDS.md` if present, the glossary terms for the changed areas (content, not a path), and its own lens. The structure reviewer also gets the smell baseline pasted in full, having no other access to it. Plus two instructions:
+Every reviewer runs as a subagent on `sonnet`, set explicitly rather than inherited; only the main session runs on the strong model. Every reviewer gets: the changed files, the governing specs with relevant requirement numbers, the current phase with its gate, the architecture rules, the true pre-check flags, `CODING_STANDARDS.md` if present, the glossary terms for the changed areas (content, not a path), and its own lens. The structure reviewer also gets the smell baseline and the design vocabulary pasted in full, having no other access to them. Plus two instructions:
 
 **Stay in your lens.** A sibling covers findings outside it.
 

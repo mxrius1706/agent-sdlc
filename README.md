@@ -24,9 +24,9 @@ Der Ausgangspunkt ist eine Beobachtung. Ein Agent, der bei jeder Sitzung bei nul
 | `planning` | Plan je Bauphase, im Planungsmodus geschrieben, vor dem Branch, mit Block- und Aufgabentabellen, Wellen und Out of Scope. `scripts/plan-check.py` legt Planungstiefe und Stufe fest und prüft den Plan vor der Freigabe |
 | `execute-plan` | Den freigegebenen Plan abarbeiten, Block für Block im eigenen Worktree, bis zu drei parallel. `scripts/context-pack.py` baut je Block ein Paket mit Manifest, das nie abgeschnitten wird |
 | `testing` | Testdisziplin. Zuerst der fehlschlagende Test, Verify Red ist Pflicht. Getestet wird an den Schnittstellen, die der Plan nennt |
-| `handlauf` | Drittes Gate, vor den Code-Gates. Die gebaute Fläche im Browser ansehen und durchklicken, wie ein Nutzer sie erlebt. Eigene Sitzung, kein Review-Input, reiner Bericht |
+| `handlauf` | Erstes Gate, eigenständig neben den Code-Gates (bei Stufe S und M gleichzeitig mit dem Änderungsreview). Die gebaute Fläche im Browser ansehen und durchklicken, wie ein Nutzer sie erlebt. Eigene Sitzung, kein Review-Input, reiner Bericht |
 | `review-changes` | Erstes Code-Gate am Phasenende. Linsen parallel (Spec-Treue und Struktur immer, Sicherheit nach Flag `security`, Stufe L oder Wunsch), Gate-Abgleich, reiner Bericht. `scripts/gate-precheck.py` prüft vorher mechanisch Befehle, Trailer, Dateigrößen und Verweisziele |
-| `thermo-nuclear-code-quality-review` | Zweites Gate. Fragt nicht ob der Code richtig ist, sondern ob er wartbar bleibt |
+| `thermo-nuclear-code-quality-review` | Drittes Gate, zweites Code-Gate. Fragt nicht ob der Code richtig ist, sondern ob er wartbar bleibt |
 | `retro` | Nach der Phase: Was hat die Arbeit schwer gemacht? Mechanisches wird ein Check, Urteilsfragen werden Regeln für die Reviewer. Ändert die Umgebung, nicht den Code |
 | `config-sync` | Die Konfiguration gegen ihre vier Autoritäten prüfen und die Drift nachziehen. `scripts/ref-check.py` prüft vorab, ob Pfade in Backticks existieren |
 | `session-recap` | Handoff am Sitzungsende, prüft dabei den Fahrplan auf Drift |
@@ -40,7 +40,7 @@ Der Ausgangspunkt ist eine Beobachtung. Ein Agent, der bei jeder Sitzung bei nul
 | `skill-creator` | Skills bauen, verbessern und ihre Trefferquote messen. Nur per Hand |
 | `claude-statusbar` | Die Statuszeile im Terminal einrichten und steuern. Optional, wird bei `project-init` angeboten. Nur per Hand |
 
-Zwei Dateien tragen über Sitzungsgrenzen. Der **Fahrplan** `roadmap.md` in der Wissensbasis beantwortet, wo das Projekt steht und was als Nächstes kommt; er wird gleich zu Beginn aus der mitgelieferten Vorlage kopiert, bereits mit dem Ablauf ausgefüllt, je Schritt samt seiner Voraussetzung und der Regel, dass ein Skill nicht läuft, solange die noch offen ist. Später wächst er um die Bauphasen, die `plan-build` aus den fertigen Specs ableitet. Ab dann ist er zu groß für jede Sitzung, deshalb injiziert der Hook nur noch den Kopf und den Abschnitt, auf den die Zeile `Aktuelle Bauphase` zeigt. `.claude/state.md` im Repo trägt die Übergabe der letzten Sitzung. Dazu drei Hooks, die `project-init` mit installiert: `session-state.py` injiziert Fahrplan und Übergabe bei Sitzungsstart und lässt die Sitzung mit dem nächsten Schritt eröffnen, `session-recap-trigger.py` erzwingt sie bei Abschiedsformeln, und `post-edit-check.py` führt nach jedem Edit die schnellen Checks aus `.claude/checks.json` aus.
+Zwei Dateien tragen über Sitzungsgrenzen. Der **Fahrplan** `roadmap.md` in der Wissensbasis beantwortet, wo das Projekt steht und was als Nächstes kommt; er wird gleich zu Beginn aus der mitgelieferten Vorlage kopiert, bereits mit dem Ablauf ausgefüllt, je Schritt samt seiner Voraussetzung und der Regel, dass ein Skill nicht läuft, solange die noch offen ist. Später wächst er um die Bauphasen, die `plan-build` aus den fertigen Specs ableitet. Ab dann ist er zu groß für jede Sitzung, deshalb injiziert der Hook nur noch den Kopf und den Abschnitt, auf den die Zeile `Aktuelle Bauphase` zeigt. `.claude/state.md` im Repo trägt die Übergabe der letzten Sitzung. Dazu vier Hooks, die `project-init` mit installiert: `session-state.py` injiziert Fahrplan und Übergabe bei Sitzungsstart und lässt die Sitzung mit dem nächsten Schritt eröffnen, `session-recap-trigger.py` erzwingt sie bei Abschiedsformeln, und `post-edit-check.py` führt nach jedem Edit die schnellen Checks aus `.claude/checks.json` aus.
 
 **Auslauf.** Der Hook `auslauf.py` misst bei jedem Prompt und nach jedem Werkzeugaufruf, wie voll das Kontextfenster ist. Über der Schwelle `kontext` (Standard 0,6 des Fensters `fenster`) legt er eine Marke in `.claude/run/` an und weist an, nichts Neues zu starten, laufende Blöcke zu beenden, den Laufzustand zu aktualisieren und `session-recap` auszuführen. Über `notbremse` (0,8) ist die Anweisung härter. Neue Subagenten ohne laufende Block-ID werden dann verweigert. Die neue Sitzung macht mit `execute-plan` Schritt 0 am Laufzustand weiter. Werte stehen in `.claude/auslauf.json`.
 
@@ -76,10 +76,11 @@ Damit gilt es in jedem Projekt. Soll es nur für eines gelten, geht es nach `.cl
 
 **Keine Projektkopien einzelner Skills.** Ein Ordner unter `.claude/skills/` mit dem Namen eines globalen Skills überdeckt ihn, und Updates kommen dort nicht mehr an. Was ein Skill über ein Projekt wissen muss, steht als Zeile im Abschnitt `## Project references` der Wurzel-`CLAUDE.md`; wie das funktioniert, steht in [LOOP.md](LOOP.md).
 
-**Rollen für `execute-plan`:** Die Agentendefinitionen in `agents/` (`acceptance-writer`, `block-implementer`, `block-reviewer`, `block-fixer`, `gate-reviewer`) gehören je Projekt nach `<projekt>/.claude/agents/`. Jedes Konto hat ein eigenes Konfigurationsverzeichnis, `~/.claude/agents/` wird nicht gefunden:
+**Rollen für `execute-plan`:** Die Agentendefinitionen in `agents/` (`acceptance-writer`, `block-implementer`, `block-reviewer`, `block-fixer`, `gate-reviewer`) gehören nach `~/.claude/agents/` (dann gelten sie in jedem Projekt, wie die Skills) oder je Projekt nach `<projekt>/.claude/agents/`, wenn sie nur dort gelten sollen:
 
 ```bash
-mkdir -p <projekt>/.claude/agents && cp agent-sdlc/agents/*.md <projekt>/.claude/agents/
+mkdir -p ~/.claude/agents && cp agent-sdlc/agents/*.md ~/.claude/agents/          # in jedem Projekt
+mkdir -p <projekt>/.claude/agents && cp agent-sdlc/agents/*.md <projekt>/.claude/agents/   # nur dort
 ```
 
 Neue Agentendateien sieht Claude Code erst nach einem Neustart der Sitzung. Fehlt eine Rolle, fällt `execute-plan` auf `general-purpose` mit ausdrücklichem Modell zurück.
@@ -90,7 +91,7 @@ Neue Agentendateien sieht Claude Code erst nach einem Neustart der Sitzung. Fehl
 
 **Entfernen:** Die kopierten Ordner aus `~/.claude/skills/` löschen. Welche das sind, steht in der Tabelle oben.
 
-Die beiden Hooks und die Fahrplan-Vorlage brauchen keinen eigenen Schritt. Sie liegen bei `project-init` und werden von ihm eingerichtet, wenn ein Projekt aufgesetzt wird — je Projekt, denn dort gehören sie hin.
+Die vier Hooks und die Fahrplan-Vorlage brauchen keinen eigenen Schritt. Sie liegen bei `project-init` und werden von ihm eingerichtet, wenn ein Projekt aufgesetzt wird, je Projekt, denn dort gehören sie hin.
 
 > **Was es kostet.** Claude Code legt bei jedem Sitzungsstart Name und Beschreibung aller Skills in den Kontext, damit es weiß, wann welcher dran ist. Diese Liste ist auf etwa 1 % des Kontextfensters gedeckelt, und darüber werden Beschreibungen abgeschnitten, ohne Warnung. Die Beschreibungen der 28 Skills hier sind deshalb kurz gehalten: Zusammen belegen sie rund 6.900 Zeichen, grob 1.900 Token. Drei Skills kosten gar nichts, weil nur der Nutzer sie aufrufen kann (`skill-creator`, `claude-statusbar`, `improve-codebase-architecture`, erkennbar an `disable-model-invocation: true`); sie werden mit `/name` gestartet. Wer schon viele eigene Skills hat, installiert besser nur die, die er wirklich braucht: `project-init`, `prd`, `grill-me`, `grilling` und `domain-modeling` sind der kleinste sinnvolle Anfang.
 

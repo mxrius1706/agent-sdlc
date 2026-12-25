@@ -13,7 +13,7 @@ One plan, one phase, one branch, one review. **A phase needing more than about t
 
 ## Phase 0: Plan mode, and read
 
-Enter plan mode before anything else. In it, nothing is written, not even the branch.
+Enter plan mode before anything else. In it, nothing is written except the plan file, not even the branch; the roadmap changes only after the release.
 
 Read, in this order:
 

@@ -91,8 +91,8 @@ Write the procedure once, at the top, and state that it holds for every phase wi
 6. **Build along the plan** via `execute-plan`. Decisions go into the plan file as `planning` says.
 7. **Tests** per the project's rules, `testing`.
 8. **The gate**, item by item.
-9. **The walkthrough** via `handlauf`, wherever the phase produced an interface, in a session of its own and with no input from any review (`handlauf` owns why). It runs before the code reviews because it answers a different question - is the thing usable - and a finding there sometimes means the code review is reviewing the wrong design. Report only; its findings are fixed like any other.
-10. **Two reviews, both mandatory, in this order.** First `review-changes` over the whole phase diff: correct, secure, faithful to the spec? Findings fixed, then checked again. Then `thermo-nuclear-code-quality-review` over the same changes: maintainable? The second run is **a gate of its own**: "correct" and "still changeable in six months" are different questions, and one run asked to answer both answers neither thoroughly. Whatever stays open after both is named in the report as deliberately open, with the reason. Both reports are saved next to the phase plan, as `.claude/plans/<plan file name>-review.md` and `-thermo.md`, because `retro` reads them, often in a later session.
+9. **The walkthrough** via `handlauf`, wherever the phase produced an interface, in a session of its own and with no input from any review (`handlauf` owns why). At stage L it runs before the code reviews (S and M: at the same time, see the stage list below) because it answers a different question - is the thing usable - and a finding there sometimes means the code review is reviewing the wrong design. Report only; its findings are fixed like any other.
+10. **Two reviews.** At stage L both are mandatory, in this order; S and M follow the stage list below. First `review-changes` over the whole phase diff: correct, secure, faithful to the spec? Findings fixed, then checked again. Then `thermo-nuclear-code-quality-review` over the same changes: maintainable? The second run is **a gate of its own**: "correct" and "still changeable in six months" are different questions, and one run asked to answer both answers neither thoroughly. Whatever stays open after both is named in the report as deliberately open, with the reason. Both reports are saved next to the phase plan, as `.claude/plans/<plan file name>-review.md` and `-thermo.md`, because `retro` reads them, often in a later session.
 11. **Learn from the phase** via `retro`. After both reviews, because their reports are its primary sources. It proposes what to change in the environment: a check for what is mechanical, a rule in `CODING_STANDARDS.md` for what is judgement. Nothing changes before the user picks.
 12. **Pull the configuration back into line** via `config-sync`, at the point its own timing rule names: after `retro`, before the release.
 13. **Release.** The report goes to the user; pushing and the next phase wait for an explicit go.
@@ -119,7 +119,7 @@ Adjust the steps to what the project has and leave out what it lacks: a step nam
 
 The build plan is the `## Bauphasen` section of the roadmap, not a separate document; a second document answering "where are we" drifts from the first.
 
-Write the section per the template below, then three more things:
+Write the section per the template below, then:
 
 - **Set `Jetzt` and `Als Nächstes`** to the first phase and its first action.
 - **Set `Aktuelle Bauphase`** to text that appears in that phase's heading. The SessionStart hook injects only the roadmap head and that one section; set it wrong and the next session works from the wrong phase without anything failing.
@@ -151,7 +151,7 @@ The ritual goes into the **head** of the roadmap, above its first `---`, as a bl
 
 <what holds across all phases and belongs in none of them individually>
 
-### 1. Phase 1 — <name> ⬜
+### 1. Phase 1: <name> ⬜
 
 > **Branch:** `phase-1/<slug>`
 > **Startet nach:** <what, and why>
@@ -172,11 +172,11 @@ The ritual goes into the **head** of the roadmap, above its first `---`, as a bl
 
 ### Meilensteine
 
-- **<name>** — after phase <n>. <what is true then, in business terms.>
+- **<name>**: after phase <n>. <what is true then, in business terms.>
 
 ### Was dieser Plan bewusst nicht enthält
 
-- **<topic>** — <reason and, where applicable, the condition under which it returns>
+- **<topic>**: <reason and, where applicable, the condition under which it returns>
 
 ### Entscheidungen
 

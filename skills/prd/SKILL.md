@@ -16,7 +16,7 @@ Write Product Requirements Documents (PRDs) that bridge business vision and tech
 
 ### Phase 1: Discovery (Grill the Idea)
 
-Before writing a single line of the PRD, you **MUST** sharpen the raw idea by running it through a rigorous interview: invoke the `grill-me` skill (call the Skill tool with `grill-me`, passing the user's initial request/idea as the argument) to conduct the interview. Grilling digs past surface-level answers and forces vague thinking into something concrete, which is exactly what a PRD needs to avoid becoming aspirational fiction.
+Before writing the PRD, sharpen the raw idea in an interview: invoke the `grill-me` skill (call the Skill tool with `grill-me`, passing the user's initial request/idea as the argument) to conduct the interview. Grilling digs past surface-level answers and forces vague thinking into something concrete, which is exactly what a PRD needs to avoid becoming aspirational fiction.
 
 By the end of the grilling, you should have clear, concrete (not hand-wavy) answers on at least:
 
@@ -24,7 +24,7 @@ By the end of the grilling, you should have clear, concrete (not hand-wavy) answ
 - **Success Metrics**: How do we know it worked?
 - **Constraints**: Budget, tech stack, or deadline?
 
-If the user explicitly wants to skip or cut the interview short, respect that — but note the resulting gaps and mark the corresponding fields `TBD` in the PRD rather than inventing answers.
+If the user explicitly wants to skip or cut the interview short, respect that, but note the resulting gaps and mark the corresponding fields `TBD` in the PRD rather than inventing answers.
 
 ### Phase 2: Analysis & Scoping
 
@@ -60,7 +60,7 @@ Use concrete, measurable criteria. Avoid "fast", "easy", or "intuitive".
 
 ## Strict PRD Schema
 
-You **MUST** follow this exact structure for the output:
+Use this structure for the output:
 
 ### 1. Executive Summary
 
@@ -104,32 +104,3 @@ You **MUST** follow this exact structure for the output:
 
 - **Skip Discovery**: Run the `grill-me` interview first, unless the user explicitly opts out.
 - **Hallucinate Constraints**: If the user didn't specify a tech stack, ask or label it as `TBD`.
-
----
-
-## Example: Intelligent Search System
-
-### 1. Executive Summary
-
-**Problem**: Users struggle to find specific documentation snippets in massive repositories.
-**Solution**: An intelligent search system that provides direct answers with source citations.
-**Success**:
-
-- Reduce search time by 50%.
-- Citation accuracy >= 95%.
-
-### 2. User Stories
-
-- **Story**: As a developer, I want to ask natural language questions so I don't have to guess keywords.
-- **AC**:
-  - Supports multi-turn clarification.
-  - Returns code blocks with "Copy" button.
-
-### 3. AI System Architecture
-
-- **Tools Required**: `codesearch`, `grep`, `webfetch`.
-
-### 4. Evaluation
-
-- **Benchmark**: Test with 50 common developer questions.
-- **Pass Rate**: 90% must match expected citations.

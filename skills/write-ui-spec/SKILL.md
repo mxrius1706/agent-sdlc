@@ -35,7 +35,7 @@ Build a concrete proposal in four parts, mockup included.
 
 **Flow.** Which click leads where. Each of these becomes an edge in the navigation graph later.
 
-**The mockup, in the same pass.** Use the `artifact-design` skill to render the first three as an HTML page, and show it. Two rules keep it useful:
+**The mockup, in the same pass.** Render the first three as an HTML page and show it: with the `artifact-design` skill if available, otherwise as a self-contained HTML file whose path you give the user. Two rules keep it useful:
 
 *It translates, it does not invent.* Only the design system's colours, layout thinking and components. A need the design system lacks is a finding about the design system.
 

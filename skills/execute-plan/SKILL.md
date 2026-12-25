@@ -81,7 +81,7 @@ A wake-up call (scheduled resume) is cancelled as soon as the user starts the ru
 
 ## Account check before long runs
 
-Before a run with two `go` or more, or one expected to last over 30 minutes, check the account quota: `clauded` shows each account's usage and reset time. Start when no account is above 90 % of its 5-hour window. Otherwise tell the user which account is full and when it resets.
+Before a run with two `go` or more, or one expected to last over 30 minutes, check the account quota: a short `claude -p --output-format stream-json --verbose "ok"` prints a `rate_limit_event` line with `five_hour.utilization` (0 to 1) and `resetsAt`. Start when the 5-hour window is below 90 %. Otherwise tell the user how full it is and when it resets.
 
 ## Step 1: Read the plan, extract blocks and waves
 

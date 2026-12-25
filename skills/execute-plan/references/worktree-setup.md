@@ -16,8 +16,7 @@ A bare `git worktree add` does not bring everything the build needs:
 A linked dependency directory means a recursive delete can follow the link and empty the main checkout's dependencies. On Windows that includes `git worktree remove`, which has been seen to follow a junction. Use the teardown script from the `worktree` row; without one, **remove the link itself first** and only then the worktree:
 
 ```
-cmd //c rmdir "<worktree>
-ode_modules"   # Windows junction: removes the link, not its target
+cmd //c rmdir "<worktree>\node_modules"   # Windows junction: removes the link, not its target
 rm "<worktree>/node_modules"              # symlink elsewhere: same, never rm -r
 git worktree remove <worktree>
 ```

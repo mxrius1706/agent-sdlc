@@ -21,7 +21,7 @@ The specs are **orientation, not a checklist**: they say what a page is for. Whe
 
 ## A clean session, and no review input
 
-**Run in a session of its own**, started for this purpose: not as a subagent of the gate chain, not in the session that built the phase, not alongside the code reviews.
+**Run in a session of its own**, started for this purpose: not as a subagent of the gate chain, not in the session that built the phase, not in a session that runs a code review. `review-changes` may run at the same time in another session; `plan-build` owns the gate order.
 
 **It takes no input from `review-changes`, `thermo-nuclear-code-quality-review` or the per-block reviews**: no findings list, no report, no "watch out for X". If one has run, its output stays out of this brief.
 

@@ -9,7 +9,7 @@ Zeichen: `⬜` offen · `🔄` läuft · `✅` fertig · `❌` bewusst entfallen
 
 **Die Reihenfolge ist bindend.** Jeder Schritt nennt unten in der Spalte „Setzt voraus", was vorher stehen muss. Bevor ein Skill aus diesem Ablauf läuft, wird hier nachgesehen: steht seine Voraussetzung noch auf `⬜` oder `🔄`, wird er **nicht ausgeführt**. Stattdessen wird der fehlende Schritt benannt und angeboten. `✅` und `❌` zählen beide als erledigt.
 
-Das gilt auch dann — und vor allem dann —, wenn direkt nach dem Ergebnis gefragt wird statt nach dem Schritt. „Schreib die Spec für X" ist ein Aufruf von Schritt 7 und wird genauso geprüft wie „lass uns die Specs machen".
+Das gilt auch und vor allem dann, wenn direkt nach dem Ergebnis gefragt wird statt nach dem Schritt. „Schreib die Spec für X" ist ein Aufruf von Schritt 7 und wird genauso geprüft wie „lass uns die Specs machen".
 
 Ohne Voraussetzung laufen jederzeit `diagnosing-bugs`, wenn etwas kaputt ist, und `improve-codebase-architecture` zur Pflege des Bestands. Die Skills des Rituals haben statt einer Schrittnummer ihre Stelle im Ritual als Voraussetzung.
 
@@ -21,7 +21,7 @@ Der Weg von der Idee bis zu vollständigen Spezifikationen. Jeder Schritt hat de
 
 | # | Schritt | Skill | Setzt voraus | Stand | Notiz |
 |---|---|---|---|---|---|
-| 1 | Wissensbasis | `project-init` Phase 0 | — | ⬜ | Vault einrichten, Struktur anlegen. Das Glossar entsteht im ersten Interview, nicht hier |
+| 1 | Wissensbasis | `project-init` Phase 0 | - | ⬜ | Vault einrichten, Struktur anlegen. Das Glossar entsteht im ersten Interview, nicht hier |
 | 2 | Produktdefinition | `prd` | 1 | ⬜ | Interview zuerst, dann schreiben |
 | 3 | Stack | `stack-decisions` | 2 | ⬜ | Getrennt vom Produktgespräch |
 | 4 | Design-System | `design-system` | 3 | ⬜ | Entfällt ohne Oberfläche |
