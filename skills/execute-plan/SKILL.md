@@ -203,6 +203,8 @@ In the order blocks finish.
 
 **When every block of a wave is merged**, run the full test suite and the type check **once** on the phase branch in the main checkout. Red: find the block that broke it (`git log --merges`), dispatch a fixer on a short-lived fix branch, same single review, merge, re-run. Only a green wave opens the next one.
 
+**Slow suite:** when the full suite takes longer than the target time of the testing decision (none recorded: 3 minutes), first split it so that independent test files run at the same time. If it stays slower, run only the tests of the touched areas between waves and the full suite once after the last wave. A wave with an exclusive block always gets the full suite.
+
 **Budget:** the phase budget is the row `budget` in the plan's Decisions table. After each wave run `session-cost.py` (in `retro`'s `scripts/`) for the phase's sessions and tell the user in the chat when the budget is passed.
 
 ## Step 7: Close the plan
@@ -258,7 +260,7 @@ When the mark `.claude/run/auslauf-<session_id>` exists, the context is nearly f
 - Three blocks at most, with disjoint files.
 - Only worktrees are edited; the main checkout stays untouched.
 - A block merges after its rebase and with no blocking finding open.
-- The next wave opens after the full suite on the phase branch is green.
+- The next wave opens after the wave check on the phase branch is green (full suite, or the touched areas under "Slow suite"). The phase gate opens only after a green full suite.
 - Merges are `--no-ff`; deletions are `-d`; nothing is pushed, except the phase branch after the user's go (pull request hand-over).
 - Deviations from the plan go to the user.
 
